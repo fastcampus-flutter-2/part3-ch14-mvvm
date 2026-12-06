@@ -2,8 +2,6 @@ import 'package:ch14_mvvm_riverpod/view_model/post_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'model/post_model.dart';
-
 void main() {
   runApp(
     const ProviderScope(
@@ -21,14 +19,14 @@ class MainApp extends StatelessWidget {
       home: Scaffold(
         body: Consumer(
           builder: (context, ref, child) {
-            final posts = ref.watch(asyncPostsGenNotifierProvider);
+            final posts = ref.watch(asyncPostsGenProvider);
             return posts.when(data: (data) {
               return ListView.builder(
-                itemCount: data?.length,
+                itemCount: data.length,
                 itemBuilder: (context, index) {
                   return ListTile(
-                    title: Text("${data?[index].id}"),
-                    subtitle: Text("${data?[index].title}"),
+                    title: Text("${data[index].id}"),
+                    subtitle: Text("${data[index].title}"),
                   );
                 },
               );

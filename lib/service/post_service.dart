@@ -1,6 +1,6 @@
 import 'package:ch14_mvvm_riverpod/model/post_model.dart';
 import 'package:dio/dio.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final postRepository = Provider((ref) {
   return PostRepositoryImpl(ref.read(postServiceProvider));

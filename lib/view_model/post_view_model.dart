@@ -1,6 +1,8 @@
 import 'package:ch14_mvvm_riverpod/model/post_model.dart';
 import 'package:ch14_mvvm_riverpod/service/post_service.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'post_view_model.g.dart';
@@ -37,8 +39,9 @@ class PostViewModel {
       final posts = await postServiceImpl?.getPosts();
       return posts;
     } on DioException catch (e) {
-      print(e.toString());
+      debugPrint(e.toString());
     }
+    return null;
   }
 }
 
@@ -62,16 +65,16 @@ class AsyncPostNotifier extends AsyncNotifier<List<PostModel>> {
     }
   }
 
-  add() {}
+  void add() {}
 
-  plus() {}
+  void plus() {}
 
-  remove() {}
+  void remove() {}
 }
 
 @riverpod
 class AsyncPostsGenNotifier extends _$AsyncPostsGenNotifier {
-  _fetchPosts() async {
+  Future<List<PostModel>> _fetchPosts() async {
     Dio dio = Dio();
     final response =
         await dio.get("https://jsonplaceholder.typicode.com/posts");

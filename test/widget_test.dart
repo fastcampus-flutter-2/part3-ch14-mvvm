@@ -1,30 +1,31 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:ch14_mvvm_riverpod/main.dart';
+import 'package:ch14_mvvm_riverpod/model/post_model.dart';
+import 'package:ch14_mvvm_riverpod/view_model/post_view_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:ch14_mvvm_riverpod/main.dart';
+class _FakeAsyncPostsGenNotifier extends AsyncPostsGenNotifier {
+  @override
+  Future<List<PostModel>> build() async {
+    return const [
+      PostModel(userId: 1, id: 1, title: 'Test Post', body: 'Test Body'),
+    ];
+  }
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('MainApp renders posts from provider', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          asyncPostsGenProvider.overrideWith(_FakeAsyncPostsGenNotifier.new),
+        ],
+        child: const MainApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
     expect(find.text('1'), findsOneWidget);
+    expect(find.text('Test Post'), findsOneWidget);
   });
 }

@@ -6,22 +6,50 @@ part of 'post_view_model.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$asyncPostsGenNotifierHash() =>
-    r'faff4acb5963103499bbc7b07b5a86a8062c285c';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [AsyncPostsGenNotifier].
 @ProviderFor(AsyncPostsGenNotifier)
-final asyncPostsGenNotifierProvider = AutoDisposeAsyncNotifierProvider<
-    AsyncPostsGenNotifier, List<PostModel>>.internal(
-  AsyncPostsGenNotifier.new,
-  name: r'asyncPostsGenNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$asyncPostsGenNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final asyncPostsGenProvider = AsyncPostsGenNotifierProvider._();
 
-typedef _$AsyncPostsGenNotifier = AutoDisposeAsyncNotifier<List<PostModel>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class AsyncPostsGenNotifierProvider
+    extends $AsyncNotifierProvider<AsyncPostsGenNotifier, List<PostModel>> {
+  AsyncPostsGenNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'asyncPostsGenProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$asyncPostsGenNotifierHash();
+
+  @$internal
+  @override
+  AsyncPostsGenNotifier create() => AsyncPostsGenNotifier();
+}
+
+String _$asyncPostsGenNotifierHash() =>
+    r'2ddb123b174cde053762084112a37c8995fff988';
+
+abstract class _$AsyncPostsGenNotifier extends $AsyncNotifier<List<PostModel>> {
+  FutureOr<List<PostModel>> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<List<PostModel>>, List<PostModel>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<PostModel>>, List<PostModel>>,
+              AsyncValue<List<PostModel>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
